@@ -7,7 +7,7 @@
 Summary:	Apple RAOP server library
 Name:		libshairport
 Version:	1.2.1.20121215
-Release:	
+Release:	0.git%{snap}.3
 License:	MIT
 Group:		System/Libraries
 Url:		https://github.com/amejia1/libshairport
