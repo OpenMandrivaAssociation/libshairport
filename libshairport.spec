@@ -57,6 +57,9 @@ applications that use libshairport.
 
 %prep
 %autosetup -p1 -n %{name}-%{snap}
+# configure.in sets LIBSHAIRPORT_AGE and then substitutes the unset MINOR name,
+# so slibtool sees -version-info 1:0:.
+sed -i 's/\$LIBSHAIRPORT_MINOR/\$LIBSHAIRPORT_AGE/' configure.in
 autoreconf -fi
 
 %build
