@@ -13,6 +13,7 @@ Group:		System/Libraries
 Url:		https://github.com/amejia1/libshairport
 # git archive --prefix libshairport-20120111/ master | xz > libshairport-20120111.tar.xz
 Source0:	%{name}-%{snap}.tar.xz
+Patch0:		libshairport-sighandler.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	libtool-base
@@ -55,7 +56,7 @@ This package contains the headers that are needed to compile
 applications that use libshairport.
 
 %prep
-%setup -qn %{name}-%{snap}
+%autosetup -p1 -n %{name}-%{snap}
 autoreconf -fi
 
 %build

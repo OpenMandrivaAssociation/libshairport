@@ -1,0 +1,12 @@
+signal() takes void (*)(int). Clang 23 rejects a pointer to void(void).
+--- libshairport-20120111/src/hairtunes.c	2012-01-11 02:00:52.000000000 +0100
++++ libshairport-20120111/src/hairtunes.c	2026-12-03 01:28:58.266301340 +0100
+@@ -897,7 +897,7 @@
+ 
+ #define NUM_CHANNELS 2
+ 
+-static void handle_broken_fifo() {
++static void handle_broken_fifo(int sig) {
+     close(pipe_handle);
+     pipe_handle = -1;
+ }
